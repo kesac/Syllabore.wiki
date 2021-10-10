@@ -1,6 +1,6 @@
 
-### DefaultNameGenerator
-For convenience, an instance of `NameGenerator` can be used without any additional setup or customization. The default vowel-consonant pool and probabilities it uses are as follows:
+### DefaultSyllableProvider
+For convenience, an instance of `NameGenerator` can be used without any additional setup or customization. It will use `DefaultSyllableProvider` as the provider. The default vowel-consonant pool and probabilities it uses are as follows:
 * `Leading Consonants`
   * "B", "C", "D", "F", "G", "H", "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T", "V", "W", "X", "Y", "Z"
 * `Leading Consonant Sequences`
