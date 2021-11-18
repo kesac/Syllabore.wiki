@@ -19,8 +19,8 @@
 ### How does Syllabore generate names?
 * Name generation is accomplished by first generating syllables from a pool of vowels and consonants, then structuring those syllables into names. There are three major components to a Syllabore name generator:
   * **Providers** - used to *provide* randomly generated syllables. Internally they maintain a pool of nucleuses, onsets, codas, clusters, etc. which are used to construct syllables from scratch
-  * **Mutators** - an optional mechanism to randomly adjust *or mutate* names during the generation process. This is useful in iterating or evolving a name by replacing syllables, swapping a vowel for another vowel, adding new components to the name, etc.
-  * **Validators** - an optional mechanism to validate syllable or letter sequences during name generation. A name generator will only output names that pass through its  validator. This is useful in avoiding undesirable letter combinations and improve the quality of output
+  * **Transformers** - an optional mechanism to randomly adjust *or transform* names during the generation process. This is useful in iterating or evolving a name by replacing syllables, swapping a vowel for another vowel, adding new components to the name, etc.
+  * **Filters** - an optional mechanism to validate syllable or letter sequences during name generation. A name generator will only output names that pass through its filter. This is useful in avoiding undesirable letter combinations and improve the quality of output
 * See the following pages for code examples
   * [Syllabore v1.1 Quick Start Guide](https://github.com/kesac/Syllabore/wiki/v1.1-Quick-Start)
   * [Syllabore v1.2 Quick Start Guide](https://github.com/kesac/Syllabore/wiki/v1.2-Quick-Start)
