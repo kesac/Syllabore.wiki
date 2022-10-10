@@ -1,5 +1,5 @@
 # Overview
-This is a guide for creating a generator suitable for spaceships in the format "`<military-like prefix>``<space_char>``<space-sounding-name>`". The resulting generator will output names like:
+This is a guide for creating a generator suitable for spaceships in the format "`<military-like prefix>` `<space-sounding-name>`". The resulting generator will output names like:
 ```
 NNX Tanorus
 VSS Citara
