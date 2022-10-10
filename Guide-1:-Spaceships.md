@@ -76,6 +76,8 @@ Let's improve the prefix by doing the following things:
 1. Make cooler letters get used more often than less cool letters
 2. Set the prefix length to 3 letters because it looks nicer
 3. Filter out prefixes composed of only one letter since we're not interested in something like "AAA"
+
+We can introduce these improvements like so:
 ```C#
         public SpaceshipGenerator()
         { 
@@ -104,7 +106,7 @@ AMV Ouria
 # Part 4
 We now begin shaping the name of the ship. We'll try to have some thematic cohesion in the names and we'll also try making it roughly space sounding.  
 
-The way to do this is to ensure we are selecting a specific subset of vowels and consonants for the generator to use. The smaller the pool of vowels and consonants, the more cohesion output will have, but the less creative output can be. So we'll have to make sure the pool is not too small. 
+The way to do this is to ensure we are selecting a specific subset of vowels and consonants for the generator to use. A smaller pool of vowels and consonants means a more cohesive, but less creative output. We'll ensure the pool is not too small. 
 
 For our core vowels, we'll use only three:
 * a
@@ -122,7 +124,7 @@ For our consonants, we'll make a few stylistic decisions:
 * We'll avoid using 'k' and use 'c' in its place
 * We'll allow harsher sounding consonants, but make them show up less
 
-Putting it all together, we can modify the ship generator like so:
+Putting that all together, we can modify the ship generator like so:
 ```C#
             _shipGenerator = new NameGenerator()
                 .UsingProvider(x => x
@@ -142,7 +144,7 @@ NMX Lovina
 ```
 
 # Part 5
-Optionally, we can insert deterministic patterns into our names if we have some in mind. Suffixes like `-rus`, `-des`, and `-vium` are easy ways to make the names even more space sounding. We can do this by using a transformer.
+Sometimes it can be beneficial to insert deterministic patterns into names if we have them in mind. Suffixes like `-rus`, `-des`, and `-vium` are easy ways to make the names even more space sounding. We can insert these suffixes in 50% of output using a transformer:
 
 ```C#
             _shipGenerator = new NameGenerator()
@@ -167,6 +169,7 @@ MSX Igito
 HSA Tisavium
 SAU Solarus
 ```
+
 # Closing
 The final state of our custom class is now this:
 ```C#
@@ -217,7 +220,7 @@ The final state of our custom class is now this:
     }
 ```
 
-In order to use it, we just create an instance of our generator and then call `Next()` like so:
+To use it, we create an instance of our generator and then call `Next()` like so:
 
 ```C#
 var g = new SpaceshipGenerator();
