@@ -173,10 +173,6 @@ The final state of our custom class is now this:
         private NameGenerator _prefixGenerator;
         private NameGenerator _shipGenerator;
 
-        /// <summary>
-        /// Building a name generator for spaceships.
-        /// Part 5 of 5: Adding specific suffixes.
-        /// </summary>
         public SpaceshipGeneratorV5()
         {
             _prefixGenerator = new NameGenerator()
@@ -198,9 +194,9 @@ The final state of our custom class is now this:
                     .WithLeadingConsonants("rstlmn").Weight(4)
                     .WithLeadingConsonants("cdgp").Weight(2))
                 .UsingTransformer(x => x
-                    .Select(1) // Only apply one transform
-                    .Chance(0.50) // Only allow transform to be used 50% of the time
-                    .WithTransform(x => x.ReplaceSyllable(-1, "des")) // Index -1 is the last position
+                    .Select(1)
+                    .Chance(0.50)
+                    .WithTransform(x => x.ReplaceSyllable(-1, "des"))
                     .WithTransform(x => x.ReplaceSyllable(-1, "rus"))
                     .WithTransform(x => x.ReplaceSyllable(-1, "vium")))
                 .UsingFilter(x => x
