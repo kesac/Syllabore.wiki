@@ -168,12 +168,12 @@ SAU Solarus
 # Closing
 The final state of our custom class is now this:
 ```C#
-    public class SpaceshipGeneratorV5
+    public class SpaceshipGenerator
     {
         private NameGenerator _prefixGenerator;
         private NameGenerator _shipGenerator;
 
-        public SpaceshipGeneratorV5()
+        public SpaceshipGenerator()
         {
             _prefixGenerator = new NameGenerator()
                 .UsingProvider(x => x
