@@ -9,7 +9,9 @@ Risar
 Tasuda
 ```
 ## Table of Contents
-* [Part 1: Initializing a custom NameGenerator](#part-1)
+* [Part 1: Creating a name generator](#part-1)
+* [Part 2: Using filtering](#part-2)
+* [Part 3: Using weighting](#part-3)
 
 # Part 1
 We'll create a new class for our planet namer, but derive from Syllabore's built-in `NameGenerator` to save time. Then we can do our customization inside the constructor for simplicity.
@@ -197,4 +199,54 @@ Vela
 Zenistan
 Bemil
 ```
+# Part 3
+Our generator looks ready to go, but we can make use of one more feature that Syllabore supports: grapheme weighting.
 
+When we define vowels or consonants, by default they are given equal probability of being used to construct a syllable. Syllabore allows us to set weights to individual vowels or consonants (also known as graphemes) to affect how often they surface in syllables.
+
+Returning to our constructor, we can set weights simply by calling `Weight()` after letters are defined like so:
+```C#
+            this.UsingProvider(x => x
+                .WithVowels("aie").Weight(2)
+                .WithVowels("ou").Weight(1)
+                .WithLeadingConsonants("bcdfghlmnprstvy").Weight(2)
+                .WithLeadingConsonants("qkxz").Weight(1)
+                .WithTrailingConsonants("dlmnprst").Weight(2)
+                .WithTrailingConsonants("cdfkvg").Weight(1)
+                .WithProbability(x => x.TrailingConsonantExists(0.50)));
+```
+# Closing
+The final state of our custom name generator is:
+```C#
+public class PlanetGenerator: NameGenerator
+    {
+        public PlanetGenerator()
+        {
+            this.UsingSyllableCount(2, 3);
+
+            this.UsingProvider(x => x
+                .WithVowels("aie").Weight(2)
+                .WithVowels("ou").Weight(1)
+                .WithLeadingConsonants("bcdfghlmnprstvy").Weight(2)
+                .WithLeadingConsonants("qkxz").Weight(1)
+                .WithTrailingConsonants("dlmnprst").Weight(2)
+                .WithTrailingConsonants("cdfkvg").Weight(1)
+                .WithProbability(x => x.TrailingConsonantExists(0.50)));
+
+            this.UsingFilter(x => x
+                .DoNotAllowEnding("f", "g", "j", "v")
+                .DoNotAllowPattern("([^aieou]{3})")
+                .DoNotAllowPattern("(q[^u])")
+                .DoNotAllowPattern("([^tsao]w)")
+                .DoNotAllow("pn", "zz", "yy", "xx")
+                .DoNotAllowPattern("(y[^aeiou])")
+                .DoNotAllowPattern("(p[^aeioustrlh])"));
+        }
+
+    }
+```
+And to use it, we simply instantiate it and make a call to `Next()`
+```C#
+var g = new PlanetGenerator();
+Console.WriteLine(g.Next());
+```
