@@ -1,5 +1,3 @@
-_This is a draft guide._
-
 # Overview
 This is a guide for building a name generator that might be suitable for planets. This guide's resulting generator will output names like:
 ```
