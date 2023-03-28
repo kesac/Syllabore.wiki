@@ -1,5 +1,3 @@
-_This is a draft guide._
-
 # Overview
 This is a guide for creating a generator suitable for spaceships in the format "`<military-like prefix>` `<space-sounding-name>`". The resulting generator will output names like:
 ```
