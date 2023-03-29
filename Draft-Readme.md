@@ -3,14 +3,13 @@
 ![](https://i.imgur.com/qUMcu2tm.png) 
 
 ### What is this?
- * **Syllabore** is a fantasy name generator and class library 
- * It does **not** use pre-made name lists and does **not** access generative AI services
- * It can be embedded into any .NET program and used 100% offline
+ * **Syllabore** is a procedural name generator and does not use pre-made lists of names
+ * It can be embedded into a .NET program and used 100% offline
 
 ### How are names generated?
- * Name generation is accomplished by generating syllables from vowel-consonant pools and sequencing them into names
- * **Syllabore** is an example of procedural generation
-
+ * **Syllabore** constructs syllables out of _graphemes_ (eg. vowels and consonants in the English language)
+ * Then it sequences syllables into names
+ * Check the [wiki](https://github.com/kesac/Syllabore/wiki) to learn more!
 
 # Quick Start
 
