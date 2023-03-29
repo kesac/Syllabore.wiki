@@ -1,12 +1,12 @@
 ![](https://i.imgur.com/qUMcu2tm.png) 
 
 ## Table of Contents
- * [1. What is this?](#1-what-is-this)
- * [2. What is it used for?](#2-what-is-it-used-for)
- * [3. How are names generated?](#3-how-are-names-generated)
- * [4. Let's get deep. What's a syllable?](#4-lets-get-deep-whats-a-syllable)
- * [5. How does Syllabore model syllables?](#5-how-does-syllabore-model-syllables)
- * [6. How does Syllabore generate names?](#6-how-does-syllabore-generate-names)
+ 1. [What is this?](#1-what-is-this)
+ 1. [What is it used for?](#2-what-is-it-used-for)
+ 1. [How are names generated?](#3-how-are-names-generated)
+ 1. [Let's get deep. What's a syllable?](#4-lets-get-deep-whats-a-syllable)
+ 1. [How does Syllabore model syllables?](#5-how-does-syllabore-model-syllables)
+ 1. [How does Syllabore generate names?](#6-how-does-syllabore-generate-names)
 
 ## Overview
 ### 1. What is this?
