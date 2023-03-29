@@ -2,26 +2,48 @@
 
 ![](https://i.imgur.com/qUMcu2tm.png) 
 
-### What is this?
+## Overview
+#### What is this?
  * **Syllabore** is a procedural name generator and does not use pre-made lists of names
  * It can be embedded into a .NET program and used 100% offline
 
-### How are names generated?
- * **Syllabore** constructs syllables out of _graphemes_ (eg. vowels and consonants in the English language)
+#### How are names generated?
+ * **Syllabore** first constructs syllables out of characters (_graphemes_)
  * Then it sequences syllables into names
- * Check the [wiki](https://github.com/kesac/Syllabore/wiki) to learn more!
 
-# Quick Start
 
-Every call to ``Next()`` on a ```NameGenerator```  will return a different name:
+## Table of Contents
+ 1. [Quick Start](#quick-start)
+ 1. Tailoring Characters
+ 1. Transformations
+ 1. Filtering
+ 1. Putting it All Together
+
+## Quick Start
+Use the ```NameGenerator``` class to generate names. Call ``Next()`` to get a new name. By default, [all consonants and vowels in the English language](https://github.com/kesac/Syllabore/wiki/Defaults) will be used in syllables. 
+
 ```csharp
 var g = new NameGenerator();
 Console.WriteLine(g.Next());
 ```
-An uncustomized name generator will use [all consonants and vowels in the English language](https://github.com/kesac/Syllabore/wiki/Defaults), no transformers, and no filters by default. 
+This will return names like:
+```
+Taigla
+Zoren
+Ocri
+```
 
-# Tailoring Syllables
-Modify a name generator's ```SyllableProvider``` to customize vowels and consonants used in syllable generation:
+## Tailoring Characters
+Each ```NameGenerator``` uses a ```SyllableProvider``` internally. You can specify the characters (_graphemes_) to use in name generation by supplying a custom ```SyllableProvider```:
+```csharp
+var p = new SyllableProvider()
+        .WithVowels("ae")
+        .WithConsonants("strmnl");
+
+var g = new NameGenerator()
+        .UsingProvider(p);     
+```
+Or in a more compact way:
 ```csharp
 var g = new NameGenerator()
         .UsingProvider(x => x
