@@ -11,17 +11,16 @@
  * **Syllabore** first constructs syllables out of characters (_graphemes_)
  * Then it sequences syllables into names
 
-
 ## Table of Contents
  1. [Quick Start](#quick-start)
- 1. Tailoring Characters
- 1. Transformations
- 1. Filtering
- 1. Putting it All Together
- 1. Serialization
- 1. Advanced Use
- 1. Installation
- 1. License
+ 1. [Tailoring Characters](#tailoring-characters)
+ 1. [Transformations](#transformations)
+ 1. [Filtering](#filtering)
+ 1. [Putting It All Together](#putting-it-all-together)
+ 1. [Serialization](#serialization)
+ 1. [Advanced Use](#advanced-use)
+ 1. [Installation](#installation)
+ 1. [License](#license)
 
 ## Quick Start
 Use the ```NameGenerator``` class to generate names. Call ``Next()`` to get a new name. By default, [all consonants and vowels in the English language](https://github.com/kesac/Syllabore/wiki/Defaults) will be used in syllables. 
@@ -156,10 +155,11 @@ var s = new NameGeneratorSerializer();
 
 // Write the name generator to disk
 s.Serialize(g, "name-generator.json");
-
-// Load the json file and generate a new name from it
-var g2 = s.Deserialize("name-generator.json");
-Console.WriteLine(g2.Next());
+```
+Then when you're ready, you can load from the json file you created earlier:
+```csharp
+var generator = s.Deserialize("name-generator.json");
+Console.WriteLine(generator.Next());
 ```
 ## Advanced Use
 [See the wiki for more information.](https://github.com/kesac/Syllabore/wiki) The wiki contains extra technical information, additional guides, etc.
