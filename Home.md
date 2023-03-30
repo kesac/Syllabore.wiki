@@ -1,4 +1,4 @@
-![](https://i.imgur.com/qUMcu2tm.png) 
+![](https://i.imgur.com/Y98oNli.png) 
 
 ## Table of Contents
  1. [What is this?](#1-what-is-this)
