@@ -1,6 +1,4 @@
 ![](https://i.imgur.com/Y98oNli.png) 
-
-## Table of Contents
  1. [What is this?](#1-what-is-this)
  1. [What is it used for?](#2-what-is-it-used-for)
  1. [How are names generated?](#3-how-are-names-generated)
