@@ -6,7 +6,7 @@
  1. [How does Syllabore model syllables?](#5-how-does-syllabore-model-syllables)
  1. [How does Syllabore generate names?](#6-how-does-syllabore-generate-names)
 
-## Overview
+##
 ### 1. What is this?
  * **Syllabore** is a library for procedural text generation
 
