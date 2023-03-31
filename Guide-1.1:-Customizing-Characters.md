@@ -1,5 +1,13 @@
-## Basic Customization
-Modify a name generator's ```SyllableProvider``` to customize vowels and consonants used in syllable generation:
+## Basic Character Customization
+Each ```NameGenerator``` uses a ```SyllableProvider``` internally. You can specify the characters (_graphemes_) to use in name generation by supplying your own ```SyllableProvider```:
+```csharp
+var p = new SyllableProvider()
+        .WithVowels("ae")
+        .WithConsonants("strmnl");
+
+var g = new NameGenerator().UsingProvider(p);     
+```
+Or in a more compact way:
 ```csharp
 var g = new NameGenerator()
         .UsingProvider(x => x
