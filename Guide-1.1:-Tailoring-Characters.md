@@ -34,7 +34,14 @@ Rasse
 Names from this generator will only ever have the characters `a` and `e` for vowels, and the characters `s` `t` `r` `m` `n` and `l` for consonants.
 
 ## Consonant Positioning
-You can identify consonants to be used in the leading or trailing positions as follows:
+A syllable consists of:
+ * A vowel (_nucleus_)
+ * An optional consonant before the vowel (_onset_)
+ * An optional consonant after the vowel (_coda_)
+
+When tailoring the characters used in name generation, you can specify the consonants occurring before a vowel separately from the ones that occur after a vowel.
+
+This is again done by configuring the ```SyllableProvider``` of a ```NameGenerator```:
 ```csharp
 var g = new NameGenerator()
         .UsingProvider(x => x
@@ -42,7 +49,14 @@ var g = new NameGenerator()
             .WithLeadingConsonants("str")
             .WithTrailingConsonants("mnl"));
 ```
-This new generator cannot produce the name `Rasse` (because the consonant 's' is only defined as a leading consonant) or `Lena` (because the consonant "L" is only defined as a trailing consonant).
+In this example, the characters `s` `t` `r` can start a syllable while the characters `m` `n` `l` can end a syllable. Calling ```Next()``` on this generator will produce names like:
+```
+Sara
+Taen
+Ralte
+```
+
+Note that in Syllabore, _onsets_ are called _leading consonants_ and _codas_ are called _trailing consonants_.
 
 ## Changing Grapheme Weights
 You can add weights to vowels and consonants to influence how frequently they are used in syllables:
