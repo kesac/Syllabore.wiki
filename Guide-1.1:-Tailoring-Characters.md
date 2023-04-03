@@ -1,24 +1,33 @@
-## Basic Character Customization
-Each ```NameGenerator``` uses a ```SyllableProvider``` internally. You can specify the characters (_graphemes_) to use in name generation by supplying your own ```SyllableProvider```:
+## Overview
+This guide covers how to:
+ * Tailor the characters used in name generation
+ * Control consonant positioning
+ * Use clusters or sequences
+ * Adjust grapheme weights
+ * Fine-tune syllable generation probabilities
+
+## Basics
+In Syllabore, a ```SyllableProvider``` is responsible for generating syllables. Every ```NameGenerator``` uses one internally. To tailor the characters used in name generation, configure a ```SyllableProvider``` and pass it on to a ```NameGenerator```:
 ```csharp
 var p = new SyllableProvider()
-        .WithVowels("ae")
-        .WithConsonants("strmnl");
+        .WithVowels("ae") // Only use these two vowels when making syllables
+        .WithConsonants("strmnl"); // Only use these six consonants
 
 var g = new NameGenerator().UsingProvider(p);     
-```
-Or in a more compact way:
-```csharp
-var g = new NameGenerator()
-        .UsingProvider(x => x
-            .WithVowels("ae")
-            .WithConsonants("strmnl"));     
 ```
 This example will create names like:
 ```
 Lena
 Salna
 Rasse
+```
+
+You can instantiate a ```NameGenerator``` and ```SyllableProvider``` in a more compact way like so:
+```csharp
+var g = new NameGenerator()
+        .UsingProvider(x => x
+            .WithVowels("ae")
+            .WithConsonants("strmnl"));     
 ```
 
 ## Consonant Positioning
