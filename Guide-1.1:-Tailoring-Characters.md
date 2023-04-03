@@ -100,31 +100,6 @@ var g = new NameGenerator()
 ```
 In this example, the vowel 'a' will appear 4 times more likely than an 'e'.
 
-
-## Sequences
-In Syllabore, clusters are sequences. Vowel sequences or consonant sequences can be defined directly through a syllable provider and have a chance of being substituted in for a normal vowel or consonant: 
-```csharp
-var g = new NameGenerator()
-        .UsingProvider(x => x
-            .WithVowels("ae")
-            .WithVowelSequences("ou", "ui")
-            .WithLeadingConsonants("str")
-            .WithLeadingConsonantSequences("wh", "fr")
-            .WithTrailingConsonants("mnl")
-            .WithTrailingConsonantSequences("ld","rd"));
-
-```
-Note that probabilities can be controlled. There is an example of this further down.
-
-This example is the same as the previous one except it uses context-aware calls to `Sequences()`:
-```csharp
-g = new NameGenerator()
-    .UsingProvider(x => x
-        .WithVowels("ae").Sequences("ou", "ui")
-        .WithLeadingConsonants("str").Sequences("wh", "fr")
-        .WithTrailingConsonants("mnl").Sequences("ld", "rd"));
-```
-
 ## Probabilities
 The NameGenerator also allows you to define how often sequence substitution occurs, how often leading or trailing consonants occur, etc:
 ```csharp
