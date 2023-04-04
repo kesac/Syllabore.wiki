@@ -1,4 +1,3 @@
-## Overview
 This guide covers how to:
  * Tailor the characters used in name generation
  * Control consonant positioning
