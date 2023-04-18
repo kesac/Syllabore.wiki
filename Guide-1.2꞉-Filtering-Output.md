@@ -23,7 +23,7 @@ var g = new NameGenerator()
 ## Configuring NameFilters Directly
 When you call ```DoNotAllow(string)``` on a ```NameGenerator```, you are actually configuring the internal ```NameFilter```.
 
-You can choost to customize the ```NameFilter``` directly needed. Here's an example of instantiating a new ```NameFilter``` and passing it onto a new ```NameGenerator```:
+You can choost to customize the ```NameFilter``` directly if needed. Here's an example of instantiating a new ```NameFilter``` and passing it onto a new ```NameGenerator```:
 
 ```csharp
 var f = new NameFilter()
