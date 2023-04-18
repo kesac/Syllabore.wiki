@@ -7,7 +7,7 @@ Install-Package Syllabore
 
 ### For Godot games
 Edit your ```.csproj``` file and add a ```PackageReference``` to Syllabore. Your file should look something like this:
-```
+```xml
 <Project Sdk="Godot.NET.Sdk/4.0.1">
   ...
   <ItemGroup>
