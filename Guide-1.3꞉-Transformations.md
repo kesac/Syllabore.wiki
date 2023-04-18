@@ -18,6 +18,17 @@ Zoshari
 Zojiri
 ```
 
+Supply a ```double``` when calling ```UsingTransform()``` if you do not want your ```Transform``` to be applied 100% of the time. The ```double``` must be a value between 0.0 and 1.0.
+
+Here's the same example as above except that the transform is only applied 50% of the time:
+```csharp
+var g = new NameGenerator()
+        .UsingTransform(0.5, x => x
+            .ReplaceSyllable(0, "zo") 
+            .AppendSyllable("ri"));   
+```
+
+
 ## Randomized Transforms
 Supply a ```TransformSet``` when calling ```UsingTransform()``` to introduce elemenst of randomization in your transformations.
 
