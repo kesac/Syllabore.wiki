@@ -3,7 +3,7 @@ Each ```NameGenerator``` can be configured to prevent specific substrings or pat
 
 Filtering is completely optional, but is useful in avoiding awkward sounding combinations of characters.
 
-Here is a basic example to prevent the substrings ```sty``` and ```ock``` from appearing in names:
+Here is a basic example to prevent the substrings ```ist``` and ```ck``` from appearing in names:
 ```csharp
 var g = new NameGenerator()
         .DoNotAllow("ist") // Will prevent name like "Misty"
