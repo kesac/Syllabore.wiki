@@ -6,7 +6,7 @@ Filtering is completely optional, but is useful in avoiding awkward sounding com
 Here is a basic example to prevent the substrings ```ist``` and ```ck``` from appearing in names:
 ```csharp
 var g = new NameGenerator()
-        .DoNotAllow("ist") // Will prevent name like "Misty"
+        .DoNotAllow("ist") // Will prevent names like "Misty"
         .DoNotAllow("ck"); // Will prevent names like "Brock"
 ```
 
