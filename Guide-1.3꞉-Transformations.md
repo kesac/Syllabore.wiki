@@ -28,9 +28,12 @@ var g = new NameGenerator()
             .AppendSyllable("ri"));   
 ```
 
+### Tip❕
+ * Transformations are applied after all syllables of a name are generated and before the full name is validated against filters
+ * If you use name filters, be careful not to transform names into ones that can never pass your own filters
 
 ## Randomized Transforms
-Supply a ```TransformSet``` when calling ```UsingTransform()``` to introduce elemenst of randomization in your transformations.
+Supply a ```TransformSet``` when calling ```UsingTransform()``` to introduce elements of randomization in your transformations.
 
 Here's an example ```NameGenerator``` that forces a specific prefix or suffix, but never both:
 ```csharp
@@ -72,4 +75,24 @@ Here's an example ```NameGenerator``` that adds a specific suffix if the first s
 var g = new NameGenerator()
         .UsingTransform(x => x
             .When(0, "s").AppendSyllable("la"));
+```
+
+## Unserializable Transforms
+A ```Transform``` that only appends, inserts, or replaces syllables can be serialized. This is very useful when you intend to export the settings of a  ```NameGenerator``` as a JSON file to import later.
+
+If you do not need to serialize your generators, you can perform more complicated transformations using the method ```ExecuteUnserializableAction(Action<Name>)```.
+
+Here is an example of a transform that swaps the beginning and ending syllables:
+
+```csharp
+var g = new NameGenerator()
+    .UsingTransform(t => t
+        .ExecuteUnserializableAction(name =>
+        {
+            var lastIndex = name.Syllables.Count - 1;
+            var buffer = name.Syllables[0];
+
+            name.Syllables[0] = name.Syllables[lastIndex];
+            name.Syllables[lastIndex] = buffer;
+        }));
 ```

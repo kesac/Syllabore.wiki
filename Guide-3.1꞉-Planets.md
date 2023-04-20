@@ -28,34 +28,34 @@ To start off, we'll make our custom generator:
 1. Allow names to be made of two or three syllables
 2. Make use of all vowels and consonants in the English alphabet
 
-We need to instantiate a `SyllableProvider` to declare the letters we want. Our first iteration will look like so:
+We need to instantiate a `SyllableGenerator` to declare the letters we want. Our first iteration will look like so:
 ```C#
     public class PlanetGenerator : NameGenerator
     {
         public PlanetGenerator()
         {
-            this.UsingSyllableCount(2, 3); // Minimum two syllables, maximum three
+            this.UsingSyllableCount(2, 3);
 
-            var p = new SyllableProvider();
-            p.WithVowels("aieou");
-            p.WithConsonants("bcdfghjklmnpqrstvwxyz");
+            var s = new SyllableGenerator();
+                    .WithVowels("aieou");
+                    .WithConsonants("bcdfghjklmnpqrstvwxyz");
 
-            this.UsingProvider(p);
+            this.UsingSyllables(s);
         }
     }
 ```
 
 Currently, the consonants we've defined will be used for both leading or trailing positions. Some letters will look awkward in trailing positions, so instead of using `WithConsonants()` we'll use `WithLeadingConsonants()` and `WithTrailingConsonants()` for finer control:
 ```C#
-var p = new SyllableProvider();
-p.WithVowels("aieou");
-p.WithLeadingConsonants("bcdfghklmnpqrstvxyz");
-p.WithTrailingConsonants("cdfgklmnprstv");
+var s = new SyllableGenerator();
+        .WithVowels("aieou");
+        .WithLeadingConsonants("bcdfghklmnpqrstvxyz");
+        .WithTrailingConsonants("cdfgklmnprstv");
 ```
 
 Finally, let's ensure that our generator makes use of a trailing consonant 50% of the time when creating a syllable.
 ```C#
-p.WithProbability(x => x.TrailingConsonantExists(0.50));
+s.WithProbability(x => x.OfTrailingConsonants(0.50));
 ```
 Putting it all together, our custom generator now looks like so:
 ```C#
@@ -65,18 +65,17 @@ Putting it all together, our custom generator now looks like so:
         {
             this.UsingSyllableCount(2, 3);
 
-            var p = new SyllableProvider();
-            p.WithVowels("aieou");
-            p.WithLeadingConsonants("bcdfghklmnpqrstvxyz");
-            p.WithTrailingConsonants("cdfgklmnprstv");
-            p.WithProbability(x => x.TrailingConsonantExists(0.50));
+            var s = new SyllableGenerator()
+                    .WithVowels("aieou")
+                    .WithLeadingConsonants("bcdfghklmnpqrstvxyz")
+                    .WithTrailingConsonants("cdfgklmnprstv")
+                    .WithProbability(x => x.OfTrailingConsonants(0.50));
 
-            this.UsingProvider(p);
-
+            this.UsingSyllables(s);
         }
     }
 ```
-In Syllabore, we can chain method calls when customizing generators, providers, filters, etc. We can streamline our constructor like so:
+Or in a more compact way:
 ```C#
     public class PlanetGenerator : NameGenerator
     {
@@ -84,11 +83,11 @@ In Syllabore, we can chain method calls when customizing generators, providers, 
         {
             this.UsingSyllableCount(2, 3);
 
-            this.UsingProvider(x => x
+            this.UsingSyllables(x => x
                 .WithVowels("aieou")
                 .WithLeadingConsonants("bcdfghklmnpqrstvxyz")
                 .WithTrailingConsonants("cdfgklmnprstv")
-                .WithProbability(x => x.TrailingConsonantExists(0.50)));
+                .WithProbability(x => x.OfTrailingConsonants(0.50)));
         }
     }
 ```
@@ -109,11 +108,11 @@ We'll want to avoid these endings and we can use a `NameFilter` in our construct
         {
             this.UsingSyllableCount(2, 3);
 
-            this.UsingProvider(x => x
+            this.UsingSyllables(x => x
                 .WithVowels("aieou")
                 .WithLeadingConsonants("bcdfghklmnpqrstvxyz")
                 .WithTrailingConsonants("cdfgklmnprstv")
-                .WithProbability(x => x.TrailingConsonantExists(0.50)));
+                .WithProbability(x => x.OfTrailingConsonants(0.50)));
 
             var f = new NameFilter();
             f.DoNotAllowEnding("f", "g", "j", "v");
@@ -123,7 +122,7 @@ We'll want to avoid these endings and we can use a `NameFilter` in our construct
 ```
 Names with three or more consonants in a row look are also difficult to read. Our `NameFilter` allows use to also identify patterns we want to avoid through regular expressions:
 ```C#
-f.DoNotAllowPattern("([^aieou]{3})"); // Regex reads: non-vowels, three times in a row
+f.DoNotAllow("([^aieou]{3})"); // Regex reads: non-vowels, three times in a row
 ```
 For no other reason than aesthetics, let's go ahead and prevent the following patterns from also appearing:
 * The letter `q` followed by anything other than a `u`
@@ -141,23 +140,23 @@ Putting that all together, our constructor now looks like so:
         {
             this.UsingSyllableCount(2, 3);
 
-            this.UsingProvider(x => x
+            this.UsingSyllables(x => x
                 .WithVowels("aieou")
                 .WithLeadingConsonants("bcdfghklmnpqrstvxyz")
                 .WithTrailingConsonants("cdfgklmnprstv")
-                .WithProbability(x => x.TrailingConsonantExists(0.50)));
+                .WithProbability(x => x.OfTrailingConsonants(0.50)));
 
             var f = new NameFilter();
             f.DoNotAllowEnding("f", "g", "j", "v");
-            f.DoNotAllowPattern("([^aieou]{3})"); // Regex reads: non-vowels, three times in a row
+            f.DoNotAllow("([^aieou]{3})"); // Regex reads: non-vowels, three times in a row
 
-            f.DoNotAllowPattern("(q[^u])"); // Q must always be followed by a u
-            f.DoNotAllowPattern("([^tsao]w)"); // W must always be preceded with a t, s, a, or o
+            f.DoNotAllow("(q[^u])"); // Q must always be followed by a u
+            f.DoNotAllow("([^tsao]w)"); // W must always be preceded with a t, s, a, or o
 
             // Some awkward looking combinations
-            f.DoNotAllow("pn", "zz", "yy", "xx");
-            f.DoNotAllowPattern("(y[^aeiou])"); // Avoids things like yt, yw, yz, etc.
-            f.DoNotAllowPattern("(p[^aeioustrlh])"); // Avoids things like pb, pq, pz, etc.
+            f.DoNotAllowSubstring("pn", "zz", "yy", "xx");
+            f.DoNotAllow("(y[^aeiou])"); // Avoids things like yt, yw, yz, etc.
+            f.DoNotAllow("(p[^aeioustrlh])"); // Avoids things like pb, pq, pz, etc.
 
             this.UsingFilter(f);
         }
@@ -173,20 +172,20 @@ And we can restructure this with method chaining to make it like so:
         {
             this.UsingSyllableCount(2, 3);
 
-            this.UsingProvider(x => x
+            this.UsingSyllables(x => x
                 .WithVowels("aieou")
                 .WithLeadingConsonants("bcdfghklmnpqrstvxyz")
                 .WithTrailingConsonants("cdfgklmnprstv")
-                .WithProbability(x => x.TrailingConsonantExists(0.50)));
+                .WithProbability(x => x.OfTrailingConsonants(0.50)));
 
             this.UsingFilter(x => x
                 .DoNotAllowEnding("f", "g", "j", "v")
-                .DoNotAllowPattern("([^aieou]{3})")
-                .DoNotAllowPattern("(q[^u])")
-                .DoNotAllowPattern("([^tsao]w)")
-                .DoNotAllow("pn", "zz", "yy", "xx")
-                .DoNotAllowPattern("(y[^aeiou])")
-                .DoNotAllowPattern("(p[^aeioustrlh])"));
+                .DoNotAllow("([^aieou]{3})")
+                .DoNotAllow("(q[^u])")
+                .DoNotAllow("([^tsao]w)")
+                .DoNotAllowSubstring("pn", "zz", "yy", "xx")
+                .DoNotAllow("(y[^aeiou])")
+                .DoNotAllow("(p[^aeioustrlh])"));
         }
 
     }
@@ -204,14 +203,14 @@ When we define vowels or consonants, by default they are given equal probability
 
 Returning to our constructor, we can set weights simply by calling `Weight()` after letters are defined like so:
 ```C#
-            this.UsingProvider(x => x
-                .WithVowels("aie").Weight(2)
-                .WithVowels("ou").Weight(1)
-                .WithLeadingConsonants("bcdfghlmnprstvy").Weight(2)
-                .WithLeadingConsonants("qkxz").Weight(1)
-                .WithTrailingConsonants("dlmnprst").Weight(2)
-                .WithTrailingConsonants("cdfkvg").Weight(1)
-                .WithProbability(x => x.TrailingConsonantExists(0.50)));
+this.UsingSyllables(x => x
+    .WithVowels("aie").Weight(2)
+    .WithVowels("ou").Weight(1)
+    .WithLeadingConsonants("bcdfghlmnprstvy").Weight(2)
+    .WithLeadingConsonants("qkxz").Weight(1)
+    .WithTrailingConsonants("dlmnprst").Weight(2)
+    .WithTrailingConsonants("cdfkvg").Weight(1)
+    .WithProbability(x => x.OfTrailingConsonants(0.50)));
 ```
 # Closing
 The final state of our custom name generator is:
@@ -233,12 +232,12 @@ public class PlanetGenerator: NameGenerator
 
             this.UsingFilter(x => x
                 .DoNotAllowEnding("f", "g", "j", "v")
-                .DoNotAllowPattern("([^aieou]{3})")
-                .DoNotAllowPattern("(q[^u])")
-                .DoNotAllowPattern("([^tsao]w)")
-                .DoNotAllow("pn", "zz", "yy", "xx")
-                .DoNotAllowPattern("(y[^aeiou])")
-                .DoNotAllowPattern("(p[^aeioustrlh])"));
+                .DoNotAllow("([^aieou]{3})")
+                .DoNotAllow("(q[^u])")
+                .DoNotAllow("([^tsao]w)")
+                .DoNotAllowSubstring("pn", "zz", "yy", "xx")
+                .DoNotAllow("(y[^aeiou])")
+                .DoNotAllow("(p[^aeioustrlh])"));
         }
 
     }
