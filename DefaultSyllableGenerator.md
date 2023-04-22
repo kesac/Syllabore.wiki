@@ -1,8 +1,8 @@
 
-## DefaultSyllableProvider
+## DefaultSyllableGenerator
  * For convenience, an instance of `NameGenerator` can be used without any additional setup or customization
- * It will use `DefaultSyllableProvider` as its default syllable provider
- * The vowel-consonant pool of a `DefaultSyllableProvider` are as follows:
+ * It will use `DefaultSyllableGenerator` as its default syllable provider
+ * The vowel-consonant pool of a `DefaultSyllableGenerator` are as follows:
 
 ### Leading Consonants
 ```
