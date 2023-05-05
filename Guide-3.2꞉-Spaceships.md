@@ -46,17 +46,17 @@ PLUCHI Hoivea
 It's a start, but we'll want to shape the output by customizing our two `NameGenerators`. Note that a default `NameGenerator` uses [all consonants and vowels in the English language](https://github.com/kesac/Syllabore/wiki/Defaults). This is why our custom class is capable of generating names without any customization yet.
 
 # Part 2
-Let's start shaping the prefix. For the prefix, we're only interested in generating 3-letter military-sounding acronyms. We don't really need all letters in the alphabet to do this, so we'll choose a subset that look cool when put side by side. For simplicity, we'll change the provider probabilities so that only consonants are used. This lets us define all our letters as consonants out of simplicity.
+Let's start shaping the prefix. For the prefix, we're only interested in generating 3-letter military-sounding acronyms. We don't really need all letters in the alphabet to do this, so we'll choose a subset that look cool when put side by side. For simplicity, we'll change the syllable probabilities so that only consonants are used. This lets us define all our letters as consonants out of simplicity.
 ```C#
         public SpaceshipGenerator()
         {
             _prefixGenerator = new NameGenerator()
-                .UsingProvider(x => x
+                .UsingSyllables(x => x
                     .WithConsonants("UVXSHMLAMN")
                     .WithProbability(x => x
-                        .VowelExists(0.0) // These methods take a value 0.0 through 1.0 indicating probability
-                        .LeadingConsonantExists(1.0) // So a 1.0 equates to 100% usage
-                        .TrailingConsonantExists(0.0))); // And 0.0 equates to 0% usage
+                        .OfVowels(0.0) // These methods take a value 0.0 through 1.0 indicating probability
+                        .OfLeadingConsonants(1.0) // So a 1.0 equates to 100% usage
+                        .OfTrailingConsonants(0.0))); // And 0.0 equates to 0% usage
 
             _shipGenerator = new NameGenerator();
         }
@@ -80,15 +80,15 @@ We can introduce these improvements like so:
         public SpaceshipGenerator()
         { 
             _prefixGenerator = new NameGenerator()
-                .UsingProvider(x => x
+                .UsingSyllables(x => x
                     .WithConsonants("SHMLAMN").Weight(1)
-                    .WithConsonants("UVX").Weight(2) // These letters will appear twice more likely than the others
+                    .WithConsonants("UVX").Weight(2) // These letters will appear twice more likely than others
                     .WithProbability(x => x
-                        .VowelExists(0.0)
-                        .LeadingConsonantExists(1.0)
-                        .TrailingConsonantExists(0.0)))
+                        .OfVowels(0.0)
+                        .OfLeadingConsonants(1.0)
+                        .OfTrailingConsonants(0.0)))
                 .UsingFilter(x => x
-                    .DoNotAllowPattern(@"(\w)\1\1")) // Regex for three consecutive same letters
+                    .DoNotAllow(@"(\w)\1\1")) // Regex for three consecutive same letters
                 .UsingSyllableCount(3); // In our case, this changes prefix length, not syllable count
 
             _shipGenerator = new NameGenerator();
@@ -125,13 +125,13 @@ For our consonants, we'll make a few stylistic decisions:
 Putting that all together, we can modify the ship generator like so:
 ```C#
             _shipGenerator = new NameGenerator()
-                .UsingProvider(x => x
+                .UsingSyllables(x => x
                     .WithVowels("aoi") // Don't need to separate vowels with commas if they're not sequences
                     .WithVowelSequences("ei", "ia", "ou", "eu") // For sequences though, we'll obviously need the commas
-                    .WithLeadingConsonants("rstlmn").Weight(4)  // Weights are relative to each other
-                    .WithLeadingConsonants("cdgp").Weight(2))   // So this line says "2 out of 6" or 33% of the time
+                    .WithLeadingConsonants("rstlmn").Weight(4) // Weights are relative to each other
+                    .WithLeadingConsonants("cdgp").Weight(2)) // So this line says "2 out of 6" or 33% of the time
                 .UsingFilter(x => x
-                    .DoNotAllowPattern(@"(\w)\1")) // Regex again, for two of the same letters consecutively
+                    .DoNotAllow(@"(\w)\1")) // Regex again, for two of the same letters consecutively
                 .UsingSyllableCount(3);
 ```
 Our generator can now produces names like:
@@ -146,19 +146,18 @@ Sometimes it can be beneficial to insert deterministic patterns into names if we
 
 ```C#
             _shipGenerator = new NameGenerator()
-                .UsingProvider(x => x
+                .UsingSyllables(x => x
                     .WithVowels("aoi")
                     .WithVowelSequences("ei", "ia", "ou", "eu")
                     .WithLeadingConsonants("rstlmn").Weight(4)
                     .WithLeadingConsonants("cdgp").Weight(2))
-                .UsingTransformer(x => x
-                    .Select(1) // Only apply one transform
-                    .Chance(0.50) // Only allow transform to be used 50% of the time
+                .UsingTransform(0.5, new TransformSet() // Only allow transform to be used 50% of the time
+                    .RandomlySelect(1) // Only apply one transform
                     .WithTransform(x => x.ReplaceSyllable(-1, "des")) // Index -1 is the last position
                     .WithTransform(x => x.ReplaceSyllable(-1, "rus"))
                     .WithTransform(x => x.ReplaceSyllable(-1, "vium")))
                 .UsingFilter(x => x
-                    .DoNotAllowPattern(@"(\w)\1"))
+                    .DoNotAllow(@"(\w)\1"))
                 .UsingSyllableCount(3);
 ```
 Our generator can now produce names like:
@@ -179,31 +178,30 @@ The final state of our custom class is now this:
         public SpaceshipGenerator()
         {
             _prefixGenerator = new NameGenerator()
-                .UsingProvider(x => x
+                .UsingSyllables(x => x
                     .WithConsonants("SHMLAMN").Weight(1)
                     .WithConsonants("UVX").Weight(2)
                     .WithProbability(x => x
-                        .VowelExists(0.0)
-                        .LeadingConsonantExists(1.0)
-                        .TrailingConsonantExists(0.0)))
+                        .OfVowels(0.0)
+                        .OfLeadingConsonants(1.0)
+                        .OfTrailingConsonants(0.0)))
                 .UsingFilter(x => x
-                    .DoNotAllowPattern(@"(\w)\1\1"))
+                    .DoNotAllow(@"(\w)\1\1"))
                 .UsingSyllableCount(3);
 
             _shipGenerator = new NameGenerator()
-                .UsingProvider(x => x
+                .UsingSyllables(x => x
                     .WithVowels("aoi")
                     .WithVowelSequences("ei", "ia", "ou", "eu")
                     .WithLeadingConsonants("rstlmn").Weight(4)
                     .WithLeadingConsonants("cdgp").Weight(2))
-                .UsingTransformer(x => x
-                    .Select(1)
-                    .Chance(0.50)
-                    .WithTransform(x => x.ReplaceSyllable(-1, "des"))
+                .UsingTransform(0.5, new TransformSet() // Only allow transform to be used 50% of the time
+                    .RandomlySelect(1) // Only apply one transform
+                    .WithTransform(x => x.ReplaceSyllable(-1, "des")) // Index -1 is the last position
                     .WithTransform(x => x.ReplaceSyllable(-1, "rus"))
                     .WithTransform(x => x.ReplaceSyllable(-1, "vium")))
                 .UsingFilter(x => x
-                    .DoNotAllowPattern(@"(\w)\1"))
+                    .DoNotAllow(@"(\w)\1"))
                 .UsingSyllableCount(3);
         }
 

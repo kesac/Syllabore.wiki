@@ -20,10 +20,10 @@ We'll create a new class for random text generation, but derive from Syllabore's
 ```
 
 We'll want to do the following things in the constructor:
-1. Create a `SyllableProvider` whose pool of vowels and consonants are identical
+1. Create a `SyllableGenerator` whose pool of vowels and consonants are identical
 2. Set a minimum string length by giving a syllable length
 
-We need to instantiate a `SyllableProvider` to declare the letters we want in text generation. We'll use all alphanumeric characters in the English language:
+We need to instantiate a `SyllableGenerator` to declare the letters we want in text generation. We'll use all alphanumeric characters in the English language:
 ```C#
     public class RandomTextGenerator : NameGenerator
     {
@@ -31,11 +31,11 @@ We need to instantiate a `SyllableProvider` to declare the letters we want in te
 
         public RandomTextGenerator()
         {
-            var provider = new SyllableProvider()
+            var syllables = new SyllableGenerator()
                 .WithConsonants(AlphanumericCharacters)
                 .WithVowels(AlphanumericCharacters);
 
-            this.UsingProvider(provider);
+            this.UsingSyllables(syllables);
         }
     }
 ```
@@ -54,13 +54,13 @@ This seems like good start, but we'll want longer strings. Let's configure the s
 
         public RandomTextGenerator()
         {
-            var provider = new SyllableProvider()
+            var syllables = new SyllableGenerator()
                 .WithConsonants(AlphanumericCharacters)
                 .WithVowels(AlphanumericCharacters);
 
-            this.UsingProvider(provider);
+            this.UsingSyllables(syllables);
 
-            this.UsingSyllableCount(8); // Note that syllable count is not the same as string length
+            this.UsingSyllableCount(8);// Note that syllable count is not the same as string length
         }
     }
 ```
