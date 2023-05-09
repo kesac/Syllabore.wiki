@@ -1,25 +1,14 @@
 ![](https://i.imgur.com/Y98oNli.png) 
- 1. [What is this?](#1-what-is-this)
- 1. [What is it used for?](#2-what-is-it-used-for)
- 1. [How are names generated?](#3-how-are-names-generated)
- 1. [Let's get deep. What's a syllable?](#4-lets-get-deep-whats-a-syllable)
- 1. [How does Syllabore model syllables?](#5-how-does-syllabore-model-syllables)
- 1. [How does Syllabore generate names?](#6-how-does-syllabore-generate-names)
-
 ##
-### 1. What is this?
- * **Syllabore** is a library for procedural text generation
+#### What is this?
+ * **Syllabore** is a procedural name generator and does not use pre-made lists of names
+ * It can be embedded into a .NET program and used 100% offline
 
-### 2. What is it used for?
- * **Syllabore** is tailored for fantasy name generation
- * It does not use pre-made lists of names, large language models, or generative AI services
- * It can be embedded into a .NET app and used 100% offline
-
-### 3. How are names generated?
- * **Syllabore** constructs syllables out of _graphemes_ (ie. vowels and consonants)
+#### How are names generated?
+ * **Syllabore** first constructs syllables out of characters (_graphemes_)
  * Then it sequences syllables into names
-
-### 4. Let's get deep. What's a syllable?
+##
+### What's a syllable?
  * A syllable consists of a `nucleus` and optional `onset` or `coda`
  * A syllable has the following form: `onset` - `nucleus` - `coda`
  * For example, the word _github_ is composed of two syllables with the vowels 'i' and 'u' as the nuclei 
@@ -28,7 +17,7 @@
 ![](https://i.imgur.com/gSzfGSF.png)
 ![](https://i.imgur.com/hZ8HeYs.png)
 
-### 5. How does Syllabore model syllables?
+### How does Syllabore model syllables?
  * **Syllabore** models syllables as `onset` - `nucleus` - `coda`, but with a different naming scheme 
  * The name scheme is is: `leading consonant` - `vowel` - `trailing consonant`
  * While **Syllabore** uses the terms `vowels` and `consonants` to refer to nucleuses, onsets, and codas, there is nothing that would prevent you from defining non-vowels as nucleuses or non-consonants as onsets and codas
@@ -39,7 +28,7 @@
  * Onset clusters are onsets with more than one consonant (eg. "tr"). In **Syllabore**, clusters are called `sequences` and onset clusters are called `leading consonant sequences`
  * **Syllabore** also extends this concept to nucleuses and codas, so you will also see `vowel sequences` and `trailing consonant sequences`.
 
-### 6. How does Syllabore generate names?
+### How does Syllabore generate names?
  * Name generation is accomplished by first generating syllables from a pool of vowels and consonants, then structuring those syllables into names. There are three major components to a Syllabore name generator:
  * **Providers** are used to *provide* randomly generated syllables. Internally they maintain a pool of nucleuses, onsets, codas, clusters, etc. which are used to construct syllables from scratch
  * **Transformers** are an optional mechanism to randomly adjust *or transform* names during the generation process. This is useful in iterating or evolving a name by replacing syllables, swapping a vowel for another vowel, adding new components to the name, etc.
