@@ -18,7 +18,7 @@ Edit your ```.csproj``` file and add a ```PackageReference``` to Syllabore. Your
 ```
 
 ## Quick Start
-Use the ```NameGenerator``` class to generate names. Call ``Next()`` to get a new name. By default, [all consonants and vowels in the English language](https://github.com/kesac/Syllabore/wiki/DefaultSyllableProvider) will be used in syllables. 
+Use the ```NameGenerator``` class to generate names. Call ``Next()`` to get a new name. By default, [a subset of consonants and vowels from the English language](https://github.com/kesac/Syllabore/wiki/DefaultSyllableGenerator) will be used. 
 
 Here is an example .NET console application that generates a single name and prints it to the console:
 ```csharp
@@ -35,7 +35,7 @@ public class Program
 ```
 This will return names like:
 ```
-Taigla
-Zoren
-Ocri
+Pheras
+Domar
+Teso
 ```
