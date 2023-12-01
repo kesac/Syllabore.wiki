@@ -1,5 +1,5 @@
 
-## DefaultSyllableGenerator
+## What is the DefaultSyllableGenerator?
  * For convenience, an instance of `NameGenerator` can be used without any additional setup or customization
  * It will use `DefaultSyllableGenerator` as its default syllable provider
  * The vowel-consonant pool of a `DefaultSyllableGenerator` are as follows:
