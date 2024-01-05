@@ -120,7 +120,7 @@ We'll want to avoid these endings and we can use a `NameFilter` in our construct
             this.UsingFilter(f);
         }
 ```
-Names with three or more consonants in a row look are also difficult to read. Our `NameFilter` allows use to also identify patterns we want to avoid through regular expressions:
+Names with three or more consonants in a row are also difficult to read. Our `NameFilter` allows us to also identify patterns we want to avoid through regular expressions:
 ```C#
 f.DoNotAllow("([^aieou]{3})"); // Regex reads: non-vowels, three times in a row
 ```
@@ -221,14 +221,14 @@ public class PlanetGenerator: NameGenerator
         {
             this.UsingSyllableCount(2, 3);
 
-            this.UsingProvider(x => x
+            this.UsingSyllables(x => x
                 .WithVowels("aie").Weight(2)
                 .WithVowels("ou").Weight(1)
                 .WithLeadingConsonants("bcdfghlmnprstvy").Weight(2)
                 .WithLeadingConsonants("qkxz").Weight(1)
                 .WithTrailingConsonants("dlmnprst").Weight(2)
                 .WithTrailingConsonants("cdfkvg").Weight(1)
-                .WithProbability(x => x.TrailingConsonantExists(0.50)));
+                .WithProbability(x => x.OfTrailingConsonants(0.50)));
 
             this.UsingFilter(x => x
                 .DoNotAllowEnding("f", "g", "j", "v")
