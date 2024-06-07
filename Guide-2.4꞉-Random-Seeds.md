@@ -38,6 +38,9 @@ var g = new NameGenerator()
         .WithConsonants("strlm")
         .WithRandom(new Random(mySeed)))
     .UsingRandom(new Random(mySeed));
+
+// You can also access the property directly
+g.Random = new Random(mySeed);
 ```
 
 ### Setting the seed in a ```TransformerSet```
@@ -49,6 +52,9 @@ var transform = new TransformSet()
     .WithTransform(x => x.AppendSyllable("suffix"))
     .RandomlySelect(1)
     .WithRandom(new Random(12345));
+
+// You can also access the property directly
+transform.Random = new Random(12345);
 ```
 
 ### Setting the seed in a ```SyllableSet```
@@ -63,4 +69,7 @@ var s = new SyllableSet(2, 8, 2)      // 2 * 8 * 2 = 32 possible syllables
         .WithVowels("ae")
         .WithLeadingConsonants("strlmn")
     .WithRandom(new Random(12345)));
+
+// You can also access the property directly
+s.Random = new Random(12345);
 ```
