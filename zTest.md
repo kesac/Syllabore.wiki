@@ -3,7 +3,7 @@
 ![](https://i.imgur.com/Y98oNli.png) 
 ## What is this?
  - **Syllabore** is a procedural name generator that does not use pre-made lists of names
- - It can be embedded into a .NET program and used 100% offline
+ - It can be embedded into a .NET program or game, and used 100% offline
 
 <br/>
 
