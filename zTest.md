@@ -34,7 +34,11 @@ Rasse
 ```
 
 ## Advanced Control
-**Syllabore** first constructs syllables then sequences them into names. For more granular control, initialize a `SyllableGenerator` first.
+ - For more granular control, initialize a `SyllableGenerator` first.
+
+```C#
+// Insert an example here
+```
 
 <br/>
 
