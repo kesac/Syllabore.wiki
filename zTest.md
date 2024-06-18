@@ -64,11 +64,13 @@ dotnet add package Syllabore
 ```
 
 <br/>
+
 ## Compatibility
 By design, Syllabore is a [.NET Standard](https://learn.microsoft.com/en-us/dotnet/standard/net-standard?tabs=net-standard-1-0) 2.0 class library. This means it will be compatible with a number of .NET distributions and game engines. See a complete list [here](#). 
 ## License
 
 </br>
+
 ```
 MIT License
 
