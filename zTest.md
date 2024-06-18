@@ -5,9 +5,7 @@
  * **Syllabore** is a procedural name generator that does not use pre-made lists of names
  * It can be embedded into a .NET program and used 100% offline
 
-
-
-
+<br/>
 
 ## Quick Start
 **Syllabore** first constructs syllables then sequences them into names.
@@ -24,6 +22,7 @@ Pheras
 Domar
 Teso
 ```
+<br/>
 
 ## Basic Control
 For simple generators, you can specify vowels and consonants through the constructor:
@@ -37,9 +36,11 @@ Salna
 Rasse
 ```
 See the [wiki](https://github.com/kesac/Syllabore/wiki) for more examples on how to control things like vowel sequences, consonant positioning, and more!
+</br>
 
 ## Advanced Control
 
+<br/>
 ## Other Features
 **Syllabore** provides support for the following:
  - [Graphemes](#) - a way to control whether your characters are lead a syllable, trail a syllable, form a clusters, etc.
@@ -47,6 +48,7 @@ See the [wiki](https://github.com/kesac/Syllabore/wiki) for more examples on how
  - [Filters](#) - a way to prevent substrings from appearing in names
  - [Weights](#) - a way to manipulate the probability that specific characters will be used
 
+<br/>
 ## Installation
 ### .NET apps
 For .NET apps, Syllabore is available as a [NuGet](https://learn.microsoft.com/en-us/nuget/what-is-nuget) package. You can install it from your [NuGet package manager in Visual Studio](https://learn.microsoft.com/en-us/nuget/consume-packages/install-use-packages-visual-studio) (search for "Syllabore") or by running the following command in your NuGet package manager console:
@@ -62,10 +64,12 @@ There are a couple ways to do this in [Godot](https://godotengine.org/):
 dotnet add package Syllabore
 ```
 
+<br/>
 ## Compatibility
 By design, Syllabore is a [.NET Standard](https://learn.microsoft.com/en-us/dotnet/standard/net-standard?tabs=net-standard-1-0) 2.0 class library. This means it will be compatible with a number of .NET distributions and game engines. See a complete list [here](#). 
 ## License
 
+</br>
 ```
 MIT License
 
