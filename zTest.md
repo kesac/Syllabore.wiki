@@ -14,7 +14,7 @@ var g = new NameGenerator();
 Console.WriteLine(g.Next());
 ```
  - By default, [a subset of consonants and vowels from the English language](https://github.com/kesac/Syllabore/wiki/What-is-the-DefaultSyllableGenerator) will be used
- - This will return names like:
+ - The generator above will return names like:
 ```
 Pheras
 Domar
