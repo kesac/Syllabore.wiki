@@ -33,11 +33,11 @@ Salna
 Rasse
 ```
 
-
 ## Advanced Control
 **Syllabore** first constructs syllables then sequences them into names. For more granular control, initialize a `SyllableGenerator` first.
 
 <br/>
+
 ## Other Features
 **Syllabore** provides support for the following:
  - [Graphemes](#) - a way to control whether your characters are lead a syllable, trail a syllable, form a clusters, etc.
@@ -47,6 +47,7 @@ Rasse
 See the [wiki](https://github.com/kesac/Syllabore/wiki) for more examples on how to control things like vowel sequences, consonant positioning, and more!
 
 <br/>
+
 ## Installation
 ### .NET apps
 For .NET apps, Syllabore is available as a [NuGet](https://learn.microsoft.com/en-us/nuget/what-is-nuget) package. You can install it from your [NuGet package manager in Visual Studio](https://learn.microsoft.com/en-us/nuget/consume-packages/install-use-packages-visual-studio) (search for "Syllabore") or by running the following command in your NuGet package manager console:
