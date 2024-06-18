@@ -5,14 +5,6 @@
  * **Syllabore** is a procedural name generator that does not use pre-made lists of names
  * It can be embedded into a .NET program and used 100% offline
 
-## Table of Contents
- 1. [Quick Start](#quick-start)
- 1. [Tailoring Characters](#tailoring-characters)
- 1. [Transformations](#transformations)
- 1. [Filtering](#filtering-output)
- 1. [Installation](#installation)
- 1. [Compatibility](#compatibility)
- 1. [License](#license)
 
 ## Quick Start
 **Syllabore** first constructs syllables then sequences them into names.
