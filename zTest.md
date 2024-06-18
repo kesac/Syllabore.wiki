@@ -6,6 +6,9 @@
  * It can be embedded into a .NET program and used 100% offline
 
 
+
+
+
 ## Quick Start
 **Syllabore** first constructs syllables then sequences them into names.
 
