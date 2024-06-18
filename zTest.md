@@ -22,18 +22,17 @@ Teso
 <br/>
 
 ## Basic Control
-For simple generators, you can specify vowels and consonants through the constructor:
+ - For simple generators, you can specify vowels and consonants through the constructor:
 ```csharp
 var g = new NameGenerator("ae", "srnl");   
 ```
-Names from this generator will only use `a` and `e` for vowels, and `s` `r` `n` and `l` for consonants. Calls to ```Next()``` will produce names like:
+ - Names from this generator will only use `a` and `e` for vowels, and `s` `r` `n` and `l` for consonants. Calls to ```Next()``` will produce names like:
 ```
 Lena
 Salna
 Rasse
 ```
-See the [wiki](https://github.com/kesac/Syllabore/wiki) for more examples on how to control things like vowel sequences, consonant positioning, and more!
-</br>
+
 
 ## Advanced Control
 **Syllabore** first constructs syllables then sequences them into names. For more granular control, initialize a `SyllableGenerator` first.
@@ -45,6 +44,7 @@ See the [wiki](https://github.com/kesac/Syllabore/wiki) for more examples on how
  - [Transforms](#) - a way to transform existing names into new ones
  - [Filters](#) - a way to prevent substrings from appearing in names
  - [Weights](#) - a way to manipulate the probability that specific characters will be used
+See the [wiki](https://github.com/kesac/Syllabore/wiki) for more examples on how to control things like vowel sequences, consonant positioning, and more!
 
 <br/>
 ## Installation
