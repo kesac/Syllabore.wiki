@@ -8,8 +8,6 @@
 <br/>
 
 ## Quick Start
-**Syllabore** first constructs syllables then sequences them into names.
-
 Use the ```NameGenerator``` class to generate names. Call ``Next()`` to get a new name. By default, [a subset of consonants and vowels from the English language](https://github.com/kesac/Syllabore/wiki/What-is-the-DefaultSyllableGenerator) will be used. 
 
 ```csharp
@@ -39,6 +37,7 @@ See the [wiki](https://github.com/kesac/Syllabore/wiki) for more examples on how
 </br>
 
 ## Advanced Control
+**Syllabore** first constructs syllables then sequences them into names. For more granular control, initialize a `SyllableGenerator` first.
 
 <br/>
 ## Other Features
