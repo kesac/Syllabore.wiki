@@ -9,8 +9,6 @@
 
 ## Quick Start
  - Instantiate a ```NameGenerator``` class and make calls to ``Next()`` to get new names
- - By default, [a subset of consonants and vowels from the English language](https://github.com/kesac/Syllabore/wiki/What-is-the-DefaultSyllableGenerator) will be used
-
 ```csharp
 var g = new NameGenerator();
 Console.WriteLine(g.Next());
@@ -21,6 +19,7 @@ Pheras
 Domar
 Teso
 ```
+ - By default, [a subset of consonants and vowels from the English language](https://github.com/kesac/Syllabore/wiki/What-is-the-DefaultSyllableGenerator) will be used
 <br/>
 
 ## Basic Control
