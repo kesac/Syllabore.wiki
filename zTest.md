@@ -1,20 +1,21 @@
 [![Nuget](https://img.shields.io/nuget/v/Syllabore)](https://www.nuget.org/packages/Syllabore/)
 
 ![](https://i.imgur.com/Y98oNli.png) 
-#### What is this?
- * **Syllabore** is a procedural name generator that does not use pre-made lists of names
- * It can be embedded into a .NET program and used 100% offline
+## What is this?
+ - **Syllabore** is a procedural name generator that does not use pre-made lists of names
+ - It can be embedded into a .NET program and used 100% offline
 
 <br/>
 
 ## Quick Start
-Use the ```NameGenerator``` class to generate names. Call ``Next()`` to get a new name. By default, [a subset of consonants and vowels from the English language](https://github.com/kesac/Syllabore/wiki/What-is-the-DefaultSyllableGenerator) will be used. 
+ - Instantiate a ```NameGenerator``` class and make calls to ``Next()`` to get new names
+ - By default, [a subset of consonants and vowels from the English language](https://github.com/kesac/Syllabore/wiki/What-is-the-DefaultSyllableGenerator) will be used
 
 ```csharp
 var g = new NameGenerator();
 Console.WriteLine(g.Next());
 ```
-This will return names like:
+ - This will return names like:
 ```
 Pheras
 Domar
