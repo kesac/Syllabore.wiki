@@ -22,7 +22,7 @@ Teso
 <br/>
 
 ## Basic Control
- - For simple generators, you can specify vowels and consonants through the constructor:
+ - For simple generators, you can control vowels and consonants through the constructor:
 ```csharp
 var g = new NameGenerator("ae", "srnl");   
 ```
