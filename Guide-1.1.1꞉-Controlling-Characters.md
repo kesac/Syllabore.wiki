@@ -20,14 +20,14 @@ Salna
 Rasse
 ```
 
-This way of ```NameGenerator``` customization is convenient, but limited. For more granular control, you will want to configure ```SyllableGenerator```s directly.
+This way of ```NameGenerator``` customization is convenient, but limited. For more granular control, you will want to instantiate a ```SyllableGenerator``` first.
 
 ## Basic Concepts
  * A ```SyllableGenerator``` is responsible for creating syllables
  * A ```NameGenerator``` is responsible for creating names
  * A ```NameGenerator``` uses a ```SyllableGenerator``` internally
 
-To tailor characters used in name generation, supply a ```SyllableGenerator``` to your ```NameGenerator```:
+Another way to control the characters used in name generation, supply a ```SyllableGenerator``` to your ```NameGenerator```:
 ```csharp
 var s = new SyllableGenerator()
         .WithVowels("ae")          // Future syllables will only use these vowels
