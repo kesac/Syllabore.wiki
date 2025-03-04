@@ -44,7 +44,7 @@ var g = new NameGenerator()
             .WithVowels("ae")
             .WithConsonants("strmnl"));     
 ```
-Like the example in the _Quick Customization_ section, calling ```Next()``` on this generator will produce names like:
+Calling ```Next()``` on this generator will produce names like:
 ```
 Lena
 Salna
